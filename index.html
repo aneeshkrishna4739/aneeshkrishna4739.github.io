@@ -209,6 +209,13 @@
         </div>
         <ul class="news-list reveal">
           <li>
+            <span class="news-date">Oct 2026</span>
+            <span class="news-body">Our paper <strong>PROWL</strong>, a provenance labeled Windows trace dataset for
+              advanced persistent threat detection, is under review at <em>Computers &amp; Security</em> (Elsevier). The
+              <a href="https://dx.doi.org/10.2139/ssrn.7610745" target="_blank" rel="noopener">preprint</a> is now on
+              SSRN.</span>
+          </li>
+          <li>
             <span class="news-date">Jul 2026</span>
             <span class="news-body">Presented our collective cell invasion calibration poster at
               <a href="https://aiche.confex.com/aiche/fopam/meetingapp.cgi" target="_blank" rel="noopener">FOPAM
@@ -292,24 +299,25 @@
         <article class="feature feature-textonly reveal">
           <div class="feature-body">
             <span class="tag">Security research</span>
-            <h3>SCARLeT: detecting advanced persistent threats from system call behavior</h3>
+            <h3>PROWL: a provenance labeled Windows trace dataset for APT detection</h3>
             <p>
-              For host based intrusion detection I developed a process lineage labeling method for Windows system call
-              telemetry. It reconstructs each attack's process tree and labels activity by what actually spawned it
-              rather than by how the command text looks, which catches attacks that hide behind ordinary tools like
-              PowerShell and cmd.
+              For host based intrusion detection I built PROWL, a Windows kernel operation trace dataset of 4.4 million
+              individually labeled events from 20 attack captures and five benign baselines. Existing host datasets
+              label whole traces or time windows, so benign events inside an attack capture inherit malicious labels.
+              PROWL instead labels each event by execution context provenance: it rebuilds process instances and marks
+              an event malicious only when its process descends from the attack process tree, which also catches
+              activity routed through signed system binaries like PowerShell and cmd.
             </p>
             <p>
-              I built the resulting dataset (4.4 million events across 20 APT and ransomware families) with splits that
-              hold out whole attack families, then trained and evaluated NLP and machine learning detectors to measure
-              how well detection generalizes to families the model has never seen. The work is available as the SCARLeT
-              preprint.
+              Evaluating machine learning detectors on it showed that high scores (0.998 ROC-AUC) are driven largely by
+              process identity, so the paper recommends identity blind, held out process evaluation as the primary
+              protocol. It is under review at <em>Computers &amp; Security</em> and available as a preprint.
             </p>
             <div class="chips">
-              <span>NLP</span><span>Intrusion Detection</span><span>TF-IDF</span><span>scikit-learn</span>
+              <span>Data Provenance</span><span>Intrusion Detection</span><span>Windows Telemetry</span><span>scikit-learn</span>
             </div>
             <div class="feature-links">
-              <a class="link-arrow" href="https://dx.doi.org/10.2139/ssrn.6767078" target="_blank" rel="noopener">
+              <a class="link-arrow" href="https://dx.doi.org/10.2139/ssrn.7610745" target="_blank" rel="noopener">
                 Preprint (SSRN) <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
             </div>
@@ -353,13 +361,14 @@
           <li class="pub">
             <div class="pub-year">2026</div>
             <div class="pub-main">
-              <span class="pub-type">Preprint</span>
-              <h3>SCARLeT: System-Call Analysis for Robust AI Learning-based Detection of Advanced Persistent Threats</h3>
+              <span class="pub-type">Preprint · Under review</span>
+              <h3>PROWL: A Provenance-Labeled Windows Trace Dataset for Advanced Persistent Threat Detection</h3>
               <p class="pub-authors"><strong>Aneesh Krishna</strong>, Rudra Prasad Baksi, Mangolika Bhattacharya, and
                 Shambhu Upadhyaya</p>
-              <p class="pub-venue">SSRN preprint, 2026.</p>
+              <p class="pub-venue">Under review at <em>Computers &amp; Security</em> (Elsevier), submitted Sep 2026.
+                SSRN preprint, 2026.</p>
               <div class="pub-links">
-                <a href="https://dx.doi.org/10.2139/ssrn.6767078" target="_blank" rel="noopener">SSRN / DOI <svg
+                <a href="https://dx.doi.org/10.2139/ssrn.7610745" target="_blank" rel="noopener">SSRN / DOI <svg
                     class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
               </div>
             </div>
@@ -448,8 +457,9 @@
               <h3>Research Assistant</h3>
               <p class="tl-org">University at Buffalo · PIs: Prof. Shambhu Upadhyaya and Dr. Rudra Prasad Baksi</p>
               <p>Process lineage labeling and machine learning detection for APT and ransomware telemetry. Built a
-                benchmark dataset of 4.4 million events and evaluated detectors that hold out whole attack families (the
-                SCARLeT preprint).</p>
+                provenance labeled dataset of 4.4 million Windows kernel events and evaluated detectors under held out
+                capture and held out process protocols (the PROWL paper, under review at <em>Computers &amp;
+                Security</em>).</p>
             </div>
           </div>
           <div class="tl-item">
