@@ -246,7 +246,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; let
 .link-arrow:hover { text-decoration: none; }
 .link-arrow:hover span, .link-arrow:hover { color: var(--accent); }
 
-.photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
+.photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
 .field-photo {
   margin: 34px 0 0; border-radius: var(--radius); overflow: hidden;
   border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface);
